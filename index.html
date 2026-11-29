@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Popcorn – Watch movies and series</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <a class="logo" href="#top" aria-label="Popcorn home">
+      <svg viewBox="0 0 32 32" aria-hidden="true">
+        <circle cx="9" cy="10" r="5" fill="#ffc93c"/>
+        <circle cx="16" cy="7" r="5.5" fill="#ffd966"/>
+        <circle cx="23" cy="10" r="5" fill="#ffc93c"/>
+        <path d="M6 14h20l-3 15H9z" fill="#c1272d"/>
+        <path d="M11 14l1 15M16 14v15M21 14l-1 15"
+              stroke="#fff4dc" stroke-width="2"/>
+      </svg>
+      popcorn
+    </a>
+
+    <nav>
+      <a href="#top" class="on">Home</a>
+      <a href="#rows">Series</a>
+      <a href="#rows">Movies</a>
+      <a href="#mylist">My list</a>
+    </nav>
+
+    <span class="sp"></span>
+    <input class="search" id="q" type="search"
+           placeholder="Search titles" aria-label="Search titles">
+    <div class="avatar" aria-label="Profile">P</div>
+  </header>
+
+  <section class="hero" id="top">
+    <svg class="kernels" viewBox="0 0 200 200" aria-hidden="true">
+      <g class="k" style="animation-delay:.1s">
+        <circle cx="60" cy="70" r="34" fill="#ffc93c"/>
+        <circle cx="80" cy="55" r="26" fill="#ffd966"/>
+      </g>
+      <g class="k" style="animation-delay:.25s">
+        <circle cx="120" cy="50" r="38" fill="#ffd966"/>
+        <circle cx="145" cy="75" r="28" fill="#ffc93c"/>
+      </g>
+      <g class="k" style="animation-delay:.4s">
+        <circle cx="100" cy="95" r="36" fill="#ffc93c"/>
+        <circle cx="70" cy="105" r="24" fill="#ffd966"/>
+      </g>
+      <path class="k" style="animation-delay:.5s"
+            d="M40 120h120l-18 72H58z" fill="#c1272d"/>
+      <path d="M70 120l6 72M100 120v72M130 120l-6 72"
+            stroke="#fff4dc" stroke-width="9"/>
+    </svg>
+
+    <div class="hero-body">
+      <span class="badge">New series</span>
+      <h1>The Last Matinee</h1>
+      <div class="meta">2026 · 2 seasons · Mystery thriller · 16+</div>
+      <p>
+        A small-town cinema projectionist finds an unmarked reel that shows
+        tomorrow's news. Each screening costs her something.
+      </p>
+      <div class="btns">
+        <button class="btn play" data-play>▶ Play</button>
+        <button class="btn info" id="heroInfo">ⓘ More info</button>
+      </div>
+    </div>
+  </section>
+
+  <div class="chips" id="chips" role="tablist" aria-label="Genres"></div>
+  <main id="rows"></main>
+  <footer>Popcorn is a design concept. All titles are fictional.</footer>
+
+  <dialog id="dlg" aria-labelledby="mt">
+    <button class="close" id="x" aria-label="Close">✕</button>
+    <div class="m-art" id="mart"></div>
+    <div class="m-body">
+      <h3 id="mt"></h3>
+      <div class="meta" id="mm"></div>
+      <p id="md"></p>
+      <div class="btns">
+        <button class="btn play" data-play>▶ Play</button>
+        <button class="btn info" id="mlist"></button>
+      </div>
+    </div>
+  </dialog>
+
+  <div class="player" id="pl" hidden role="dialog" aria-label="Video player">
+    <div class="pv" id="pv"></div>
+    <div class="pbar">
+      <div class="ptop">
+        <button class="pb" id="pc" aria-label="Close player">←</button>
+        <b id="pt"></b>
+        <span class="demo">Demo preview · no audio</span>
+      </div>
+      <div class="pctl">
+        <button class="pb" id="pbtn" aria-label="Play or pause">❚❚</button>
+        <input id="seek" type="range" min="0" max="120" value="0"
+               aria-label="Seek">
+        <span id="tm"></span>
+        <button class="pb" id="pfs" aria-label="Fullscreen">⛶</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
