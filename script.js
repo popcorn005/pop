@@ -104,3 +104,4 @@ $("#pfs").onclick=()=>{document.fullscreenElement?document.exitFullscreen():($("
 $("#pc").onclick=()=>{set(false);$("#pl").hidden=true;document.body.style.overflow="";if(document.fullscreenElement)document.exitFullscreen()};
 document.addEventListener("keydown",e=>{if($("#pl").hidden)return;if(e.key==="Escape")$("#pc").click();if(e.key===" "){e.preventDefault();set(!playing)}});
 chips();render();
+{id:2, t:"Salt & Static", ..., img:"https://your-site.com/salt-static.jpg"}
